@@ -12,6 +12,12 @@ const Login = () => {
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
 
+    const translations = {
+        'Email and password are required.': 'Informe o e-mail e a senha.',
+        'Invalid email or password.': 'E-mail ou senha inválidos.',
+        'Internal Server Error': 'Não foi possível concluir o login agora. Tente novamente.',
+    }
+
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
@@ -26,7 +32,12 @@ const Login = () => {
         } catch (error) {
             console.error(`Deu algum erro ${error}`)
 
-            const errorMessage = error.response?.data?.message || 'Erro ao conectar com o servidor.'
+            const apiMessage = error.response?.data?.message
+
+            const errorMessage = apiMessage
+                ? (translations[apiMessage] ??
+                  'Não foi possível entrar. Verifique os dados e tente novamente.')
+                : 'Não foi possível conectar ao servidor. Tente novamente.'
             setError(errorMessage)
         }
     }
@@ -68,7 +79,6 @@ const Login = () => {
                                 name="email"
                                 id="email"
                                 placeholder="Digite seu email"
-                                required
                                 onChange={(e) => setEmail(e.target.value)}
                             />
 
@@ -84,7 +94,6 @@ const Login = () => {
                                 name="password"
                                 id="password"
                                 placeholder="Digite sua senha"
-                                required
                                 onChange={(e) => setPassword(e.target.value)}
                             />
 

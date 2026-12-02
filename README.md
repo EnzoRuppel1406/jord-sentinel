@@ -354,18 +354,17 @@ As funcionalidades administrativas permitem gerenciar os usuários cadastrados e
 
 ## Execução da aplicação
 
-A execução depende dos scripts disponíveis nos arquivos `package.json` do projeto.
+Com o arquivo `.env` configurado, as dependências instaladas e os shapefiles extraídos nas pastas esperadas pelo projeto, prepare o banco e inicie a aplicação nesta ordem:
 
-Em linhas gerais, o ambiente precisa ter:
+1. Importar as bases geoespaciais.
+2. Executar as migrations.
+3. Iniciar o backend e o frontend.
 
-1. Banco de dados iniciado.
-2. Variáveis de ambiente configuradas.
-3. Dependências instaladas.
-4. Migrations executadas.
-5. Bases geoespaciais importadas.
-6. Backend e frontend iniciados.
-
-Consulte os scripts definidos nos respectivos arquivos `package.json` para executar os comandos de inicialização e manutenção disponíveis na versão atual do projeto.
+```bash
+npm run db:import-shapefiles
+npm run migrate
+npm start
+```
 
 ---
 

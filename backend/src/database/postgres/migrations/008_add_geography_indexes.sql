@@ -18,3 +18,6 @@ ON geospatial.public_forest USING gist ((geom::geography));
 
 CREATE INDEX IF NOT EXISTS prodes_geography_idx
 ON geospatial.prodes USING gist ((geom::geography));
+
+CREATE INDEX IF NOT EXISTS quilombo_geography_idx
+ON geospatial.quilombo USING gist ((geom::geography));

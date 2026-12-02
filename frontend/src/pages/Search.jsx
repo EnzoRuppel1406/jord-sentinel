@@ -76,6 +76,14 @@ const Search = () => {
             return
         }
 
+        if (carCode.trim().length !== 43) {
+            setRequestMessage({
+                type: 'warning',
+                text: 'Por favor insira um codigo CAR valido.',
+            })
+            return
+        }
+
         setIsSearching(true)
 
         try {
@@ -95,10 +103,18 @@ const Search = () => {
             setSearchCount((prev) => prev + 1)
         } catch (error) {
             console.error(error)
-            setRequestMessage({
-                type: 'error',
-                text: 'Não foi possível realizar a busca agora. Confira o código CAR e tente novamente.',
-            })
+
+            if (error.status === 404) {
+                setRequestMessage({
+                    type: 'error',
+                    text: 'CAR não encontrado',
+                })
+            } else {
+                setRequestMessage({
+                    type: 'error',
+                    text: 'Não foi possível realizar a busca agora. Confira o código CAR e tente novamente.',
+                })
+            }
         } finally {
             setIsSearching(false)
         }

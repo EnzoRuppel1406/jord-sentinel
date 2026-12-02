@@ -41,7 +41,7 @@ export class EvaluatePropertyRiskUseCase {
                                 legalReference: 'MCR-2-9-10',
                                 overlapArea: finding.overlap_area,
                             })
-                        } else if (finding.sit_desmate === 'N') {
+                        } else if (finding.sit_desmat === 'N') {
                             score = score + 45
                             assessments.push({
                                 restrictionType: 'ibama',
