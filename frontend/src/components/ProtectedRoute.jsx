@@ -2,7 +2,7 @@ import { useContext, useEffect } from 'react'
 import { AuthContext } from '../contexts/AuthContext'
 import { Navigate, useLocation } from 'react-router-dom'
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, adminOnly = false }) => {
     const { user, loading, checkAuthentication } = useContext(AuthContext)
     const location = useLocation()
 
@@ -16,6 +16,10 @@ const ProtectedRoute = ({ children }) => {
 
     if (!user) {
         return <Navigate to={'/login'} replace />
+    }
+
+    if (adminOnly && !user.isAdmin) {
+        return <Navigate to={'/dashboard'} replace />
     }
 
     return children

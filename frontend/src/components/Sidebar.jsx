@@ -30,12 +30,14 @@ const Sidebar = () => {
                         label={'Historico'}
                         active={location.pathname === '/history'}
                     />
-                    <SidebarItem
-                        icon={<UserRoundCog size={32} />}
-                        to={'/admin'}
-                        label={'Gestao de Usuarios'}
-                        active={location.pathname === '/admin'}
-                    />
+                    {user.isAdmin && (
+                        <SidebarItem
+                            icon={<UserRoundCog size={32} />}
+                            to={'/admin'}
+                            label={'Gestao de Usuarios'}
+                            active={location.pathname === '/admin'}
+                        />
+                    )}
                 </ul>
             </nav>
             <section className="flex h-[12%] w-full flex-col items-center justify-between gap-3 border-t-2 p-2 pt-4">
