@@ -1,13 +1,25 @@
 import SidebarItem from './SidebarItem'
 import { FileChartLine, LayoutDashboard, FolderClock, UserRoundCog } from 'lucide-react'
 import profile from '../assets/profile.jpg'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useContext } from 'react'
 import { AuthContext } from '../contexts/AuthContext'
+import { api } from '../services/api'
 
 const Sidebar = () => {
     const { user } = useContext(AuthContext)
     const location = useLocation()
+    const navigate = useNavigate()
+
+    const handleLogout = async () => {
+        try {
+            await api.post('/users/logout')
+
+            navigate('/login')
+        } catch (error) {
+            console.log(`Algo deu errado: ${error}`)
+        }
+    }
     return (
         <aside className="group fixed top-0 left-0 z-50 flex h-full w-16 flex-col items-center overflow-hidden bg-(--menu-color) text-(--main-bg) shadow-lg transition-all duration-300 ease-in-out hover:w-72 print:hidden">
             <nav className="w-full flex-1 content-center py-4 text-2xl">
@@ -49,7 +61,7 @@ const Sidebar = () => {
                 </section>
                 <Link
                     className="mb-3 w-2/3 cursor-pointer border p-4 text-xl whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100 hover:bg-white/10 hover:text-white"
-                    to={'/login'}
+                    onClick={handleLogout}
                 >
                     Encerrar sessao
                 </Link>

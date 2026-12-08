@@ -112,3 +112,13 @@ router.get('/:userId', async (req, res) => {
 
     res.status(statusCode).send(body)
 })
+
+router.post('/logout', authMiddleware, (req, res) => {
+    res.clearCookie('access_token', {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'strict',
+    })
+
+    res.status(200).send('Cookie cleared')
+})
